@@ -1,0 +1,25 @@
+name: Backend API & Django Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Django System Check & Migrations
+        env:
+          USE_SQLITE: "True"
+        run: python backend/manage.py check
+      - name: Run Backend Pytest Suite
+        env:
+          USE_SQLITE: "True"
+        run: pytest tests/backend -v
