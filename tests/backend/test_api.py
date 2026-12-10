@@ -19,12 +19,6 @@ def api_client() -> APIClient:
     return APIClient()
 
 
-@pytest.fixture
-def seeded_db(db):
-    call_command("seed_supplyguard")
-    return True
-
-
 def _auth_client(username: str, password: str) -> APIClient:
     client = APIClient()
     resp = client.post("/api/v1/auth/login/", {"identifier": username, "password": password}, format="json")
