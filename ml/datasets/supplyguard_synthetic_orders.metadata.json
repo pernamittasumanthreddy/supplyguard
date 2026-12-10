@@ -1,0 +1,13 @@
+{
+  "dataset_name": "supplyguard_synthetic_orders",
+  "data_source": "synthetic_benchmark_v1",
+  "is_synthetic": true,
+  "row_count": 4500,
+  "disruption_rate": 0.6726666666666666,
+  "mean_delay_days": 9.189526666666668,
+  "date_range": [
+    "2023-01-01",
+    "2025-12-15"
+  ],
+  "seed": 42
+}
