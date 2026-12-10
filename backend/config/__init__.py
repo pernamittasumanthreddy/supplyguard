@@ -1,0 +1,1 @@
+"""SupplyGuard Django configuration package."""
